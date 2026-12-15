@@ -1,9 +1,58 @@
-body {
-  font-family: Georgia, serif;
-  max-width: 40rem;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  line-height: 1.6;
+/* Style commun à toutes les pages du site */
+:root{
+  --paper:#fbfaf6; --line:#d6e2ef; --line2:#e8eef5; --ink:#1d2a44; --muted:#5b6780;
+  --margin:#d9534f; --accent:#1f4fa3; --chip:#e9f0fb; --chip-ink:#173b7a;
+  color-scheme:light dark;
 }
-h1 { color: #1f4fa3; }
-a  { color: #1f4fa3; }
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#161b26; --line:#27324a; --line2:#1f283b; --ink:#e7ecf6; --muted:#9aa7c2;
+    --margin:#e0706c; --accent:#8db4ff; --chip:#223153; --chip-ink:#cfe0ff;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); font:1.05rem/2rem "Source Serif 4",Georgia,serif;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+  background-size:100% 2rem,2rem 100%;
+  background-position:0 .6rem,0 0;
+}
+main{max-width:46rem; margin:0 auto; padding:2rem 1.25rem 4rem 3.25rem; position:relative}
+main::before{content:""; position:absolute; left:2.2rem; top:0; bottom:0; width:2px; background:var(--margin); opacity:.7}
+h1{font-size:2.3rem; line-height:3rem; margin:0; font-weight:600; letter-spacing:-.01em}
+h2{font-size:1.5rem; line-height:2rem; margin:0; font-weight:600}
+.sub{color:var(--muted); margin:0 0 2rem; font-style:italic}
+
+/* Liste des niveaux (accueil) */
+nav.levels{margin:0; padding:0; list-style:none}
+nav.levels a{
+  display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+  padding:0 .25rem; text-decoration:none; color:var(--ink);
+  font:700 1.1rem/4rem "Atkinson Hyperlegible",system-ui,sans-serif;
+  border-bottom:1px solid var(--line);
+}
+nav.levels a small{font:400 .9rem/2rem "Atkinson Hyperlegible",system-ui,sans-serif; color:var(--muted)}
+nav.levels a:hover,nav.levels a:focus-visible{color:var(--accent); outline:none; background:var(--chip)}
+
+/* Pages de niveau */
+.back{display:inline-block; margin-bottom:1rem; color:var(--accent); font:400 .95rem/2rem "Atkinson Hyperlegible",system-ui,sans-serif; text-decoration:none}
+.back:hover{text-decoration:underline}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse; width:100%; min-width:30rem; font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+th{font-weight:400; color:var(--muted); font-size:.9rem; text-align:left; line-height:2rem; border-bottom:2px solid var(--ink)}
+td{line-height:2rem; padding:1rem .5rem 1rem 0; vertical-align:top; border-bottom:1px solid var(--line)}
+td.t{font-family:"Source Serif 4",Georgia,serif; font-size:1.05rem}
+td.t em{display:block; color:var(--muted); font-size:.9rem; line-height:1.4}
+
+/* Boutons PDF */
+a.pdf{
+  display:inline-block; padding:0 .7rem; line-height:1.9rem; border-radius:.35rem;
+  background:var(--chip); color:var(--chip-ink); font-size:.9rem; font-weight:700; text-decoration:none;
+}
+a.pdf.ex{background:transparent; border:1.5px solid var(--accent); color:var(--accent)}
+a.pdf:hover,a.pdf:focus-visible{text-decoration:underline; outline:none}
+
+@media (max-width:560px){ main{padding-left:2.4rem} main::before{left:1.4rem} h1{font-size:1.8rem} }
