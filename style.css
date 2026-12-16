@@ -59,6 +59,9 @@ h2{font-size:clamp(1.9rem,5vw,2.4rem);font-weight:700}
 .btn{display:inline-block;padding:.38rem .8rem;border-radius:.45rem;font:500 .85rem "DM Sans",system-ui,sans-serif;text-decoration:none;
   border:1px solid var(--stroke);color:var(--ink);background:var(--card);transition:border-color .2s,color .2s}
 .btn:hover,.btn:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.more{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.btn.sub{font-size:.8rem;padding:.18rem .6rem;border-style:dashed;background:transparent;color:var(--muted)}
+.btn.sub:hover,.btn.sub:focus-visible{color:var(--accent)}
 .btn.rev{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .btn.rev:hover,.btn.rev:focus-visible{opacity:.9;color:var(--on-accent)}
 
