@@ -1,4 +1,11 @@
 /* Style commun à toutes les pages du site */
+/* Polices hébergées localement (licence SIL OFL, voir fonts/) : aucune requête vers Google */
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url("fonts/dm-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;font-display:swap;src:url("fonts/dm-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url("fonts/dm-sans-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url("fonts/bricolage-grotesque-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url("fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2")}
+
 :root{
   --bg:#f8f8f6; --ink:#1b1f2a; --muted:#646b7a; --card:#ffffff; --stroke:#e3e4e0; --hover:#f0f1ee;
   --accent:#27449c; --on-accent:#ffffff;
@@ -54,6 +61,13 @@ h2{font-size:clamp(1.9rem,5vw,2.4rem);font-weight:700}
 .btn:hover,.btn:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
 .btn.rev{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .btn.rev:hover,.btn.rev:focus-visible{opacity:.9;color:var(--on-accent)}
+
+/* pied de page et mentions légales */
+.foot{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--stroke);font-size:.85rem}
+.foot a{color:var(--muted)}
+.foot a:hover{color:var(--accent)}
+.legal h3{font-size:1.15rem;font-weight:600;margin:2rem 0 .4rem}
+.legal p{margin:.4rem 0;max-width:38rem}
 
 @media (max-width:640px){.row{grid-template-columns:1.6rem 1fr}.btns{grid-column:1/-1;justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1}}
